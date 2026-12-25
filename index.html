@@ -387,12 +387,9 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
 .project-copy h3 { font-size:23px; letter-spacing:-.035em; }
 .project-copy p { color:var(--muted); font-size:16px; }
 .project-copy .btn, .project-copy .textlink { font-size:15px; }
-.bench { min-width:0; display:flex; flex-direction:column-reverse; gap:15px; }
-.photos { border-radius:15px; }
-.photos img { border-color:var(--line); width:100%; height:auto; }
-.views { display:flex; justify-content:center; gap:6px; }
-.views button { border-radius:24px; padding:8px 16px; border:1px solid var(--rule); font-weight:600; font-size:15px; }
-.views button[aria-pressed="true"] { background:var(--green); border-color:var(--pencil); color:var(--pencil); }
+.bench { min-width:0; }
+
+.bench img { border-color:var(--line); width:100%; height:auto; }
 @media(max-width:1040px) {
   #work { display:block; }
   .work-intro { padding:0; }
@@ -424,7 +421,6 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
   .dialog-header { padding:10px 14px; }
   .dialog-header .eyebrow { font-size:16px; }
   .dialog-body { padding:16px; }
-  .views button { padding:8px 12px; font-size:14px; }
   .footer-content .btn { font-size:16px; padding-inline:16px; }
 }
 @media(max-width:370px) {
@@ -891,16 +887,9 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
     </button>
   </div>
   <div class="dialog-body">
-    <figure class="bench" aria-label="Active audio crossover photos">
-        <div class="views" role="group" aria-label="Photo view">
-          <button type="button" aria-pressed="true">Nuto’s notes</button>
-          <button type="button" aria-pressed="false">Board photo</button>
-        </div>
-        <div class="photos">
-          <img src="crossover-notes.jpg" alt="Nuto at the crossover board: one signal in, bass and treble out" loading="lazy">
-          <img src="crossover-board.jpg" alt="Active audio crossover on the workbench, without illustrations" loading="lazy" hidden>
-        </div>
-      </figure>
+    <figure class="bench">
+      <img src="crossover-board.jpg" alt="Active audio crossover on the workbench" loading="lazy">
+    </figure>
       <div class="project-copy"><h2 id="crossover-title">Fourth-order two-way active audio crossover</h2>
     <p>For our Electronic Systems course, my team designed a circuit that separates bass and treble before amplification.</p>
     
@@ -920,16 +909,9 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
       </svg>
     </button></div>
   <div class="dialog-body">
-    <figure class="bench" aria-label="Analog PID controller photos">
-        <div class="views" role="group" aria-label="Photo view">
-          <button type="button" aria-pressed="true">Nuto’s notes</button>
-          <button type="button" aria-pressed="false">Board photo</button>
-        </div>
-        <div class="photos">
-          <img src="pid-notes.jpg" alt="Analog PID controller. An arrow points to the F potentiometer, which feeds back motor position so the controller knows where to stop." loading="lazy">
-          <img src="pid-board.jpg" alt="Analog PID controller on the workbench, without illustrations" loading="lazy" hidden>
-        </div>
-      </figure>
+    <figure class="bench">
+      <img src="pid-board.jpg" alt="Analog PID controller on the workbench" loading="lazy">
+    </figure>
       <div class="project-copy"><h2 id="pid-title">Analog PID controller</h2>
     <p>How do you control a motor with an analog circuit? My project explores two targets: reaching a position and maintaining a speed.</p>
     
@@ -983,19 +965,6 @@ function highlightLink() {
 }
 highlightLink();
 window.addEventListener('scroll',highlightLink,{passive:true});
-
-all('.bench').forEach(bench => {
-  const options = Array.from(bench.querySelectorAll('button'));
-  const images = Array.from(bench.querySelectorAll('img'));
-  options.forEach((button, i) => {
-    button.addEventListener('click', () => {
-      images.forEach((photo,j) => {
-        photo.hidden = j !== i;
-        options[j].setAttribute('aria-pressed',String(i === j));
-      });
-    });
-  });
-});
 
 const toggle = find('.mobile-toggle');
 const nav = find('#navlinks');
@@ -1058,7 +1027,6 @@ all('[data-modal]').forEach(trigger => {
   const modal = document.getElementById(trigger.dataset.modal);
   trigger.addEventListener('click', () => {
     modal.showModal();
-    modal.querySelector('.views button').click();
     modal.scrollTop = 0;
   });
   modal.querySelector('.close').addEventListener('click', () => modal.close());
