@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yusuf-hamdi.github.io/">
   <meta property="og:title" content="Yusuf Hamdi | Engineering Portfolio">
-  <meta property="og:description" content="Explore my engineering projects, technical reports, and interests in networking, cloud computing, and electronics.">
+  <meta property="og:description" content="Explore my engineering projects and interests in networking, cloud computing, and electronics.">
   <meta property="og:image" content="https://yusuf-hamdi.github.io/portfolio-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -307,7 +307,7 @@ dialog::backdrop { background:rgb(12 26 19 / 54%); backdrop-filter:blur(3px); }
 }
 
 .work-grid { align-items: start; }
-.crossover-links { flex-wrap: wrap; gap: 22px; margin: 24px 0 6px; }
+.project-links { flex-wrap: wrap; gap: 22px; margin: 24px 0 6px; }
 @media (min-width: 741px) {
   .work-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(18px,2vw,30px); }
   .work-grid .project b { font-size:clamp(21px,2vw,28px); }
@@ -906,10 +906,9 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
     
     <h3 style="margin-top:22px">Two paths for one signal</h3>
     <p>We paired two Sallen–Key stages in each path. The low-pass output feeds the woofer amplifier, while the high-pass output feeds the tweeter amplifier.</p>
-    <p>We calculated a crossover frequency of <strong>1.94 kHz</strong>. The simulated outputs crossed near <strong>2 kHz</strong>. The 14-page report includes our schematic, calculations and simulation results.</p>
-    <div class="flex crossover-links">
-      <a class="btn small" download="Two-Way-Audio-Crossover-Report.pdf" href="Two-Way-Audio-Crossover-Report.pdf">Full report (PDF) <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
-      <a class="textlink" href="https://lnkd.in/p/e34d53Tm" target="_blank" rel="noopener noreferrer">View LinkedIn post <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></a>
+    <p>We calculated a crossover frequency of <strong>1.94 kHz</strong>. The simulated outputs crossed near <strong>2 kHz</strong>.</p>
+    <div class="flex project-links">
+      <a class="btn small" href="https://lnkd.in/p/e34d53Tm" target="_blank" rel="noopener noreferrer">View LinkedIn post <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></a>
     </div>
   </div>
   </div>
@@ -937,8 +936,10 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
     <h3 style="margin-top:22px">The feedback loop</h3>
     <p>Compare the target with the measured output. The proportional term responds to the current error, the integral term to accumulated error, and the derivative term to how quickly the error changes.</p>
     <h3>What I’d measure</h3>
-    <p>For position, I’d compare overshoot and settling time after changing the target angle. For speed, I’d look at recovery after a change in load. The project notes include a test plan, not measured performance figures.</p>
-    <a class="btn" download="Yusuf-Hamdi-PID.pdf" href="Yusuf-Hamdi-PID.pdf">Project notes (PDF) <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
+    <p>For position, I’d compare overshoot and settling time after changing the target angle. For speed, I’d look at recovery after a change in load.</p>
+    <div class="flex project-links">
+      <a class="btn small" href="https://www.linkedin.com/posts/yusufhamdi_analog-pid-motor-controller-activity-7542198928209788928-Vrkw" target="_blank" rel="noopener noreferrer">View LinkedIn post <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></a>
+    </div>
   </div>
   </div>
 </dialog>
