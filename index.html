@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://yusuf-hamdi.github.io/">
   <meta property="og:title" content="Yusuf Hamdi | Engineering Portfolio">
   <meta property="og:description" content="Explore my engineering projects and interests in networking, cloud computing, and electronics.">
-  <meta property="og:image" content="https://yusuf-hamdi.github.io/portfolio-preview.jpg">
+  <meta property="og:image" content="https://yusuf-hamdi.github.io/portfolio-preview.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -218,7 +218,7 @@ details p { padding:0 6% 24px 0; color:#3b433d; }
 .polaroid img { width:100%; height:auto; }
 
 .polaroid .peek {
-  position:absolute; right:2%; top:-1px; width:30%;
+  position:absolute; right:0; top:-2px; width:30%;
   transform:translateY(-75.605%);
   z-index:1; pointer-events:none;
 }
@@ -288,7 +288,7 @@ dialog::backdrop { background:rgb(12 26 19 / 54%); backdrop-filter:blur(3px); }
   .section-title { margin-bottom:25px; }
   .project .eyebrow { margin-top:15px; font-size:17px; }
   .project b { font-size:26px; }
-  .intro .polaroid { max-width:258px; margin:60px auto 32px; }
+
   .about .nuto-wrap { max-width:315px; }
   .about .about-copy { grid-row:1; }
   .about-copy p:not(.eyebrow) { font-size:17px; }
@@ -339,9 +339,9 @@ nav { width:min(1150px,88%); margin:auto; height:78px; }
 .navlinks { margin-left:auto; }
 nav #theme { margin-left:6px; }
 .navlinks a[aria-current="location"]:not(.btn) { color:var(--deep); text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:2px; }
-.photo-stage { position:relative; }
-.margin-drawings { position:absolute; inset:50% 0 auto; width:100%; transform:translateY(-50%); overflow:visible; }
-.polaroid { width:min(74%,365px); color:var(--pencil); }
+.photo-stage { position:relative; width:min(74%,365px); margin:auto; }
+.margin-drawings { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.polaroid { width:100%; color:var(--pencil); }
 .intro { padding-top:104px; padding-bottom:82px; }
 .hello { stroke:var(--deep); }
 .location { font:700 17px/1.4 var(--hand); display:flex; align-items:center; gap:8px; margin-top:29px; color:var(--muted); }
@@ -434,8 +434,8 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
   nav #theme { margin-left:auto; }
   .navlinks { top:59px; }
   .intro { padding:34px 0 18px; }
-  .photo-stage { max-width:350px; width:100%; margin:auto; }
-  .intro .polaroid { margin:53px auto 36px; width:74%; }
+  .photo-stage { width:min(74%,258px); margin:54px auto 45px; }
+
   .location { margin-top:22px; font-size:16px; }
   .lead { margin:20px 0; }
   .work-grid { grid-template-columns:1fr; }
@@ -457,14 +457,6 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
   .location { font-size:15px; }
 }
 
-@media (max-width:1040px) {
-  .margin-drawings { top:54%; }
-
-  .margin-drawings path:nth-of-type(1) { transform:translateX(12px); }
-}
-@media (max-width:740px) {
-
-}
 [data-theme="night"] .peek { filter:drop-shadow(1px 0 1px #effbf1) drop-shadow(-1px 0 1px #effbf1); }
 
 /* Contact */
@@ -637,7 +629,7 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
 @media (max-width:363px) {
   .intro .actions { font-size:14px; gap:12px; }
   .intro .actions .btn { padding:11px 10px; }
-  .intro .actions .btn svg { display:none; }
+
 }
 </style>
 </head>
@@ -674,11 +666,11 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
   <section class="hero" aria-labelledby="name">
     <div class="intro wrap">
       <div class="intro-copy">
-        <svg viewBox="0 0 173 55" class="hello" aria-label="hey, I'm" role="img" fill="none" stroke="#117348" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 -1 166 59" class="hello" aria-label="hey, I'm" role="img" fill="none" stroke="#117348" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 5 5 38C15 7 24 12 19 36M29 29C48 25 39 11 32 19S26 44 44 32M53 17C48 39 58 44 69 17 68 46 54 60 47 50 45 44 56 39 65 39M81 34l-6 10M103 8l-6 28m-3-27 18-3m-23 31 18-3m10-31-2 9m9 7-3 18q13-38 16-4 17-40 16 1"/>
         </svg>
         <h1 id="name" tabindex="-1">Yusuf <span class="name">Hamdi<svg viewBox="0 0 306 23" class="underline" aria-hidden="true"><path d="M7 15Q147-3 297 12" stroke="#28ce65" stroke-width="12" stroke-linecap="round" fill="none"/></svg></span></h1>
-        <p class="lead">I’m a third-year Electronics and Communications Engineering student at Capital University. I’m into <strong>networking</strong>, <strong>cloud computing</strong>, and sometimes <strong>electronics</strong>.</p>
+        <p class="lead">I’m a third-year Electronics and Communications Engineering student at Capital University. I’m into <strong>networking</strong>, <strong>cloud&nbsp;computing</strong>, and sometimes <strong>electronics</strong>.</p>
         <div class="actions">
           <a class="btn" href="#work">See my work <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
         </div>
@@ -688,12 +680,12 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
         </div>
       </div>
       <div class="photo-stage">
-      <svg viewBox="0 0 520 474" class="margin-drawings" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
-        
-        <path d="M463 295q0 17 16 21-15 3-16 20-4-16-17-20 15-4 17-21Z" fill="#ffdc64"/>
-        <path d="M484 270q-1 12 10 15-11 2-11 13-2-11-11-14 10-3 12-14Z"/>
-        <path d="M55 346c-68 16-34 73-12 55 22-18-13-28-12-11 2 33 39 52 86 54" stroke-dasharray="5 8" stroke-width="2"/>
-        <path d="m108 437 61-12-39 34-3-15Z" fill="var(--paper)"/><path d="m126 444 40-18" stroke-width="2"/>
+      <svg viewBox="0 0 365 365" class="margin-drawings" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+        <path d="M403 218q0 17 16 21-15 3-16 20-4-16-17-20 15-4 17-21Z" fill="#ffdc64"/>
+        <path d="M424 193q-1 12 10 15-11 2-11 13-2-11-11-14 10-3 12-14Z"/>
+        <path d="M-16 295C-78 308-53 369-29 347C-10 327-48 321-43 346C-38 382-10 404 34 404" stroke-dasharray="5 8" stroke-width="2.3"/>
+        <path d="M34 398 95 386 56 420 53 405Z" fill="var(--paper)"/>
+        <path d="M53 405 92 388" stroke-width="2"/>
       </svg>
       <figure class="polaroid"><svg class="corner-rays" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
   <path d="M48 32 Q47 21 48 10" transform="rotate(-80 48 48)"/>
