@@ -357,14 +357,41 @@ nav #theme { margin-left:6px; }
 .btn { color:var(--pencil); border-color:var(--line); box-shadow:3px 4px var(--line); }
 .btn:hover,.project:hover .arrow { box-shadow:4px 5px var(--line); }
 .btn.small, footer .btn, .close { color:var(--ink); background:var(--paper); }
-#work { padding:66px 0 76px; }
-.work-intro { display:flex; align-items:center; gap:clamp(26px,4vw,72px); margin-bottom:34px; }
+#work { padding:66px 0 76px; display:grid; align-items:start; grid-template-columns:1fr 2.08fr; gap:clamp(18px,2vw,30px); }
+.work-intro { padding:22px 0 0; }
 .work-intro h2 { font-size:clamp(36px,3.4vw,47px); }
-.work-intro .section-title { margin:0; gap:8px; }
+.work-intro .section-title { margin:17px 0 20px; gap:8px; }
 .section-title svg { width:27px; flex-shrink:0; transform:translateY(-15px); }
-.work-intro>p:not(.eyebrow) { font-size:18px; max-width:36ch; }
-.pointer { display:flex; align-items:center; gap:15px; transform:rotate(-5deg); color:var(--deep); margin-left:auto; font-size:19px; }
-.pointer svg { width:72px; transform:scaleY(-1) rotate(-12deg); }
+.work-intro>p:not(.eyebrow) { font-size:18px; max-width:30ch; }
+.pointer { display:flex; align-items:center; gap:15px; transform:rotate(-5deg); color:var(--deep); margin:35px 0 0 23px; font-size:19px; }
+.pointer svg { width:80px; transform:rotate(-12deg); }
+.work-carousel { min-width:0; }
+.work-viewport { padding:10px; margin:-10px; overflow:clip; }
+.work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.work-carousel.ready .work-grid {
+  display:flex; gap:var(--card-gap); --card-gap:clamp(18px,2vw,30px);
+  touch-action:pan-y pinch-zoom;
+}
+.work-carousel.ready .project {
+  min-width:0; flex:0 0 calc((100% - var(--card-gap)) / 2);
+  transform:translateX(calc(var(--offset,0) * (100% + var(--card-gap))));
+  transition:transform .42s cubic-bezier(.22,.68,.23,1), opacity .3s ease;
+}
+.work-carousel.ready .project[inert] { opacity:0; pointer-events:none; }
+.work-controls { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:24px; }
+.work-controls button {
+  display:grid; place-items:center; width:44px; height:44px;
+  border:1.5px solid var(--line); border-radius:50%; background:var(--paper);
+  transition:background .2s, color .2s;
+}
+.work-controls button:disabled { opacity:.34; cursor:default; }
+.work-controls button:not(:disabled):hover { background:var(--green); color:var(--pencil); }
+.work-controls svg { width:21px; height:21px; }
+.work-count { font:700 19px/1.2 var(--hand); color:var(--deep); min-width:64px; text-align:center; }
+@media(max-width:740px) {
+  .work-carousel.ready .project { flex-basis:100%; }
+  .work-controls { margin-top:17px; }
+}
 .art { border-color:var(--line); }
 .arrow { color:var(--ink); }
 .project:hover b { text-decoration:underline; text-underline-offset:6px; text-decoration-color:var(--green); }
@@ -391,7 +418,7 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
 .bench img { border-color:var(--line); width:100%; height:auto; }
 @media(max-width:1040px) {
   #work { display:block; }
-  .work-intro { display:block; margin:0; }
+  .work-intro { padding:0; }
   .work-intro>p:not(.eyebrow), .pointer { display:none; }
   .work-intro .section-title { margin-bottom:28px; }
   .intro { padding:86px 0 70px; }
@@ -693,40 +720,51 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
   </section>
   <section class="block wrap" id="work" aria-labelledby="work-title">
     <div class="work-intro">
-      <div>
-        <p class="eyebrow">Project journal</p>
+      <p class="eyebrow">Project journal</p>
         <div class="section-title"><h2 id="work-title">Selected work</h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#signal"/></svg></div>
-      </div>
       <p>Personal experiments and team projects, with notes on how they came together.</p>
       <div class="note pointer" aria-hidden="true">see inside
         <svg viewBox="0 0 104 45" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8C31 42 76 34 96 9m-21 2 23-5-4 21"/></svg>
       </div>
     </div>
-    <div class="work-grid">
-      <button class="project" data-modal="fso" aria-haspopup="dialog">
-        <span class="art">
-          <img alt="Nuto beside the threshold knob on the optical receiver" src="fso-cover.jpg" width="1200" height="1200">
-          <span class="arrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></span>
-        </span>
-        <span class="eyebrow">Communications / Optics</span>
-        <b>Free-space optical link</b>
-        <span class="desc">A laser link that sends text between two laptops 1.5 m apart.</span>
-      </button>
-      <button class="project" data-modal="crossover" aria-haspopup="dialog">
-        <span class="art">
-          <img alt="Nuto perched on the green-striped knob on our audio crossover" src="crossover-cover.jpg">
-          <span class="arrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></span>
-        </span>
-        <span class="eyebrow">Electronics / Audio</span>
-        <b>Active audio crossover</b>
-        <span class="desc">A two-way filter that splits bass and treble before amplification.</span>
-      </button>
-      <button class="project" data-modal="pid" aria-haspopup="dialog">
-        <span class="art"><img alt="Nuto behind the control knobs on my analog PID board" src="pid-cover.jpg"><span class="arrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></span></span>
-        <span class="eyebrow">Electronics / Hardware</span>
-        <b>Analog PID controller</b>
-        <span class="desc">An analog feedback circuit for motor position and speed control.</span>
-      </button>
+    <div class="work-carousel" role="group" aria-roledescription="carousel" aria-label="Projects">
+      <div class="work-viewport">
+        <div class="work-grid" id="project-list">
+          <button class="project" data-modal="fso" aria-haspopup="dialog">
+            <span class="art">
+              <img alt="Nuto holding his cheeks beside the threshold knob on the optical receiver" src="fso-cover.jpg?v=2" width="1200" height="1200">
+              <span class="arrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></span>
+            </span>
+            <span class="eyebrow">Communications / Optics</span>
+            <b>Free-space optical link</b>
+            <span class="desc">A laser link that sends text between two laptops 1.5 m apart.</span>
+          </button>
+          <button class="project" data-modal="crossover" aria-haspopup="dialog">
+            <span class="art">
+              <img alt="Nuto perched on the green-striped knob on our audio crossover" src="crossover-cover.jpg">
+              <span class="arrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></span>
+            </span>
+            <span class="eyebrow">Electronics / Audio</span>
+            <b>Active audio crossover</b>
+            <span class="desc">A two-way filter that splits bass and treble before amplification.</span>
+          </button>
+          <button class="project" data-modal="pid" aria-haspopup="dialog">
+            <span class="art"><img alt="Nuto behind the control knobs on my analog PID board" src="pid-cover.jpg"><span class="arrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></span></span>
+            <span class="eyebrow">Electronics / Hardware</span>
+            <b>Analog PID controller</b>
+            <span class="desc">An analog feedback circuit for motor position and speed control.</span>
+          </button>
+        </div>
+      </div>
+      <div class="work-controls" hidden>
+        <button type="button" aria-controls="project-list" aria-label="Previous project">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <span class="work-count" role="status" aria-atomic="true"></span>
+        <button type="button" aria-controls="project-list" aria-label="Next project">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
     </div>
   </section>
   <section class="block wrap" id="toolbox" aria-labelledby="toolbox-title">
@@ -1057,6 +1095,74 @@ find('#meet').addEventListener('click', () => {
     character.classList.remove('happy');
   }, 2700);
 });
+
+// Keep one copy of each project and its dialog, including after a resize.
+function setupWorkCarousel() {
+  const carousel = find('.work-carousel');
+  const track = carousel.querySelector('.work-grid');
+  const cards = Array.from(track.children);
+  const controls = carousel.querySelector('.work-controls');
+  const [prev, next] = controls.querySelectorAll('button');
+  const count = controls.querySelector('.work-count');
+  const narrow = matchMedia('(max-width:740px)');
+  let first = 0;
+  function showProjects(index) {
+    const visible = narrow.matches ? 1 : 2;
+    const last = Math.max(0, cards.length - visible);
+    first = Math.max(0, Math.min(index, last));
+    const end = Math.min(first + visible, cards.length);
+    const focused = cards.indexOf(document.activeElement);
+    track.style.setProperty('--offset', -first);
+    cards.forEach((card, i) => {
+      card.inert = i < first || i >= end;
+    });
+    controls.hidden = last === 0;
+    count.textContent = `${first + 1}${visible > 1 ? '–' + end : ''} / ${cards.length}`;
+    const active = document.activeElement;
+    prev.disabled = first === 0;
+    next.disabled = first === last;
+    if (focused !== -1 && cards[focused].inert) {
+      cards[Math.min(end - 1, Math.max(first, focused))].focus({preventScroll:true});
+    } else if (active === next && next.disabled) {
+      prev.focus({preventScroll:true});
+    } else if (active === prev && prev.disabled) {
+      next.focus({preventScroll:true});
+    }
+  }
+  prev.addEventListener('click', () => showProjects(first - 1));
+  next.addEventListener('click', () => showProjects(first + 1));
+  narrow.addEventListener('change', () => showProjects(first));
+  carousel.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showProjects(first + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  let start;
+  let swipeTime = -Infinity;
+  track.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  track.addEventListener('touchcancel', () => { start = null; });
+  track.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    swipeTime = performance.now();
+    showProjects(first + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  track.addEventListener('click', event => {
+    if (event.detail && performance.now() - swipeTime < 350) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+  showProjects(0);
+  carousel.classList.add('ready');
+}
+setupWorkCarousel();
 
 all('[data-modal]').forEach(trigger => {
   const modal = document.getElementById(trigger.dataset.modal);
