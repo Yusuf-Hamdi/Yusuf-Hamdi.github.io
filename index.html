@@ -357,15 +357,14 @@ nav #theme { margin-left:6px; }
 .btn { color:var(--pencil); border-color:var(--line); box-shadow:3px 4px var(--line); }
 .btn:hover,.project:hover .arrow { box-shadow:4px 5px var(--line); }
 .btn.small, footer .btn, .close { color:var(--ink); background:var(--paper); }
-#work { padding:66px 0 76px; display:grid; align-items:start; grid-template-columns:1fr 2.08fr; gap:clamp(18px,2vw,30px); }
-.work-intro { padding:22px 0 0; }
+#work { padding:66px 0 76px; }
+.work-intro { display:flex; align-items:center; gap:clamp(26px,4vw,72px); margin-bottom:34px; }
 .work-intro h2 { font-size:clamp(36px,3.4vw,47px); }
-.work-intro .section-title { margin:17px 0 20px; gap:8px; }
+.work-intro .section-title { margin:0; gap:8px; }
 .section-title svg { width:27px; flex-shrink:0; transform:translateY(-15px); }
-.work-intro>p:not(.eyebrow) { font-size:18px; max-width:30ch; }
-.pointer { display:flex; align-items:center; gap:15px; transform:rotate(-5deg); color:var(--deep); margin:35px 0 0 23px; font-size:19px; }
-.pointer svg { width:80px; transform:rotate(-12deg); }
-.work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.work-intro>p:not(.eyebrow) { font-size:18px; max-width:36ch; }
+.pointer { display:flex; align-items:center; gap:15px; transform:rotate(-5deg); color:var(--deep); margin-left:auto; font-size:19px; }
+.pointer svg { width:72px; transform:scaleY(-1) rotate(-12deg); }
 .art { border-color:var(--line); }
 .arrow { color:var(--ink); }
 .project:hover b { text-decoration:underline; text-underline-offset:6px; text-decoration-color:var(--green); }
@@ -392,7 +391,7 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
 .bench img { border-color:var(--line); width:100%; height:auto; }
 @media(max-width:1040px) {
   #work { display:block; }
-  .work-intro { padding:0; }
+  .work-intro { display:block; margin:0; }
   .work-intro>p:not(.eyebrow), .pointer { display:none; }
   .work-intro .section-title { margin-bottom:28px; }
   .intro { padding:86px 0 70px; }
@@ -694,14 +693,25 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
   </section>
   <section class="block wrap" id="work" aria-labelledby="work-title">
     <div class="work-intro">
-      <p class="eyebrow">Project journal</p>
-      <div class="section-title"><h2 id="work-title">Selected work</h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#signal"/></svg></div>
+      <div>
+        <p class="eyebrow">Project journal</p>
+        <div class="section-title"><h2 id="work-title">Selected work</h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#signal"/></svg></div>
+      </div>
       <p>Personal experiments and team projects, with notes on how they came together.</p>
       <div class="note pointer" aria-hidden="true">see inside
         <svg viewBox="0 0 104 45" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8C31 42 76 34 96 9m-21 2 23-5-4 21"/></svg>
       </div>
     </div>
     <div class="work-grid">
+      <button class="project" data-modal="fso" aria-haspopup="dialog">
+        <span class="art">
+          <img alt="Nuto beside the threshold knob on the optical receiver" src="fso-cover.jpg" width="1200" height="1200">
+          <span class="arrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></span>
+        </span>
+        <span class="eyebrow">Communications / Optics</span>
+        <b>Free-space optical link</b>
+        <span class="desc">A laser link that sends text between two laptops 1.5 m apart.</span>
+      </button>
       <button class="project" data-modal="crossover" aria-haspopup="dialog">
         <span class="art">
           <img alt="Nuto perched on the green-striped knob on our audio crossover" src="crossover-cover.jpg">
@@ -877,6 +887,31 @@ dialog { width:min(1040px,93vw); border-color:var(--line); }
     </div>
   </div>
 </footer>
+<dialog id="fso" aria-labelledby="fso-title">
+  <div class="dialog-header flex between">
+    <span class="eyebrow">Team project / Optics</span>
+    <button class="close" type="button" aria-label="Close project">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M5 5L15 15M15 5L5 15"/>
+      </svg>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <figure class="bench">
+      <img src="fso-boards.jpg" width="1200" height="1320" alt="3D renders of the Arduino Uno laser transmitter above and the Arduino Nano optical receiver below" loading="lazy">
+    </figure>
+    <div class="project-copy">
+      <h2 id="fso-title">Free-space optical link</h2>
+      <p>Our team sent text between two laptops <strong>1.5 m apart</strong>. An Arduino Uno switched a 650 nm laser on and off to transmit each character as a sequence of bits.</p>
+      <h3>My role on the receiver team</h3>
+      <p>I worked on the circuit that distinguishes the laser pulses from room light. A BPW34 photodiode detects the light, and an LM358 converts its current into a voltage.</p>
+      <p>We measured the voltage with the beam aligned and blocked, then set the LM393 comparator threshold between those readings. The Arduino Nano decoded the resulting bits into text.</p>
+      <div class="flex project-links">
+        <a class="btn small" href="https://lnkd.in/p/eyyKr8jm" target="_blank" rel="noopener noreferrer">View LinkedIn post <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#up-right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</dialog>
 <dialog id="crossover" aria-labelledby="crossover-title">
   <div class="dialog-header flex between">
     <span class="eyebrow">Team project / Audio</span>
